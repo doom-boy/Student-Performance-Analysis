@@ -5,6 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from analysis.load_data import DataLoadError, load_uci_csv
+from analysis.rankings import calculate_rankings
 from analysis.statistics import StatisticsError, calculate_statistics
 
 
@@ -67,4 +68,15 @@ with charts_tab:
 
 with rankings_tab:
     st.subheader("Rankings")
-    st.info("Coming soon: student rankings.")
+    if data is None:
+        st.info("Choose a built-in file or upload a UCI-format CSV to see rankings.")
+    else:
+        try:
+            rankings = calculate_rankings(data)
+        except StatisticsError as error:
+            st.error(str(error))
+        else:
+            st.caption("Ranked by final grade (G3). Equal grades share a rank. Student row is the row in the selected CSV, below the header.")
+            view = st.selectbox("Show", ["Top 10", "All students"])
+            st.dataframe(rankings.head(10) if view == "Top 10" else rankings,
+                         hide_index=True, width="stretch")

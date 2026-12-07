@@ -11,8 +11,8 @@ class StatisticsError(ValueError):
     """The grades cannot be used to calculate statistics."""
 
 
-def calculate_statistics(data: pd.DataFrame) -> dict:
-    # calc avg n final-grade pass results for 1 CSV
+def validated_grades(data: pd.DataFrame) -> pd.DataFrame:
+    """Return numeric grades after checking the three grade columns."""
     if data.empty:
         raise StatisticsError("There are no student rows to analyze.")
 
@@ -23,6 +23,13 @@ def calculate_statistics(data: pd.DataFrame) -> dict:
 
     if grades.isna().any().any() or ((grades < 0) | (grades > 20)).any().any():
         raise StatisticsError("G1, G2, and G3 must contain grades from 0 to 20 in every row.")
+
+    return grades
+
+
+def calculate_statistics(data: pd.DataFrame) -> dict:
+    # calc avg n final-grade pass results for 1 CSV
+    grades = validated_grades(data)
 
     passed = int((grades["G3"] >= PASS_GRADE).sum())
     total = len(grades)
