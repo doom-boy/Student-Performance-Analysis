@@ -7,3 +7,4 @@ The contents of this dataset covers student in secondary education of two Portug
 Data was collected via school reports and questionnaires.
 
 Two datasets are given, each refering to the performance in two different subjects: Mathematics (mat) & Portuguese language (por).
+Portuguese grading system on a scale of 0-20. Anything 10 and above is passing. 0-9 is failing.

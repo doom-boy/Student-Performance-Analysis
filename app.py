@@ -5,6 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from analysis.load_data import DataLoadError, load_uci_csv
+from analysis.statistics import StatisticsError, calculate_statistics
 
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -16,7 +17,7 @@ BUILT_IN_FILES = {
 
 st.set_page_config(page_title="Student Performance Analysis", layout="wide")
 st.title("Student Performance Analysis")
-st.caption("Choose a UCI student dataset to explore. Analysis tools are coming soon.")
+st.caption("Choose a UCI student dataset to explore.")
 
 with st.sidebar:
     st.header("Data source")
@@ -44,7 +45,21 @@ with overview_tab:
         st.write(f"Source: {uploaded_file.name if uploaded_file is not None else source}")
         st.dataframe(data.head(10), width="stretch")
     st.subheader("Statistics")
-    st.info("Coming soon: average grades and passing rates.")
+    if data is not None:
+        try:
+            results = calculate_statistics(data)
+        except StatisticsError as error:
+            st.error(str(error))
+        else:
+            average_columns = st.columns(3)
+            for column, period in zip(average_columns, ("G1", "G2", "G3")):
+                column.metric(f"Average {period}", f"{results[f'average_{period.lower()}']:.1f} / 20")
+
+            result_columns = st.columns(3)
+            result_columns[0].metric("Pass rate", f"{results['pass_rate']:.1f}%")
+            result_columns[1].metric("Passed", results["passed"])
+            result_columns[2].metric("Failed", results["failed"])
+            st.caption("Passing means a final grade (G3) of 10 or higher. Grades 0–9 fail.")
 
 with charts_tab:
     st.subheader("Charts")
