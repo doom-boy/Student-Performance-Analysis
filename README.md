@@ -1,2 +1,9 @@
-# Student-Performance-Analysis
-CS2520 Project - Developing a Student Performance Analysis System w/ Python that allows users to analyze student grades and academic performance from CSV files. The program will calculate statistics and visualize the academic performance, creating a practical data analysis tool.
+# CS2520 - Student Performance Analysis System
+
+### Group name: Tuple of Four
+
+**Members:**
+- Aidan Naka
+- Elijah Chan
+- Grecia Mendoza Cadena
+- Juan Byeon
