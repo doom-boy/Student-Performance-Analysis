@@ -1,0 +1,9 @@
+This dataset was from the UCI Machine Learning Repository.
+
+Link: https://archive.ics.uci.edu/dataset/320/student-performance
+
+The contents of this dataset covers student in secondary education of two Portuguese schools.
+(This is roughly the equvilent of high school in the US [10th to 12th grade].)
+Data was collected via school reports and questionnaires.
+
+Two datasets are given, each refering to the performance in two different subjects: Mathematics (mat) & Portuguese language (por).
