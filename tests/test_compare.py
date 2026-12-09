@@ -8,6 +8,16 @@ from analysis.compare import compare_groups
 
 
 class CompareTests(unittest.TestCase):
+    def test_study_time_groups_follow_hour_order(self):
+        data = pd.DataFrame({
+            "studytime": [4, 2, 1, 3],
+            "G1": [10] * 4, "G2": [10] * 4, "G3": [10] * 4,
+        })
+        result = compare_groups(data, "Weekly study time")
+        self.assertEqual(result["Group"].tolist(), [
+            "Under 2 hours", "2 to 5 hours", "5 to 10 hours", "Over 10 hours"
+        ])
+
     def test_group_results_use_final_grade_and_show_size(self):
         data = pd.DataFrame({
             "school": ["GP", "GP", "MS"],

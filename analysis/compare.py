@@ -32,4 +32,9 @@ def compare_groups(data: pd.DataFrame, group_name: str) -> pd.DataFrame:
         **{"Average G3": ("Final grade", "mean"), "Pass rate": ("Passed", "mean")},
     ).reset_index()
     result["Pass rate"] *= 100
+    if field == "studytime":
+        order = {label: position for position, label in enumerate(STUDY_LABELS.values())}
+        result = result.sort_values(
+            "Group", key=lambda labels: labels.map(order).fillna(len(order))
+        ).reset_index(drop=True)
     return result
