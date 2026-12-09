@@ -1,7 +1,6 @@
 # streamlit dashboard
 
 from pathlib import Path
-
 import streamlit as st
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -15,6 +14,7 @@ from analysis.statistics import StatisticsError, calculate_statistics
 
 
 DATA_DIR = Path(__file__).parent / "data"
+
 FILTER_KEYS = ("filter_school", "filter_result", "filter_study", "filter_absences",
                "filter_failures", "filter_support", "filter_change")
 
@@ -44,6 +44,7 @@ with st.sidebar:
             "Upload a UCI-format CSV", type="csv",
             help="Use the same columns and semicolon separator as the included files."
         )
+
 
 data = None
 if source != "Upload CSV" or uploaded_file is not None:
@@ -84,8 +85,16 @@ if data is not None:
     else:
         st.caption(f"Showing {len(active_data)} of {len(data)} student rows")
 
+
+
+
+
+
 overview_tab, charts_tab, rankings_tab, compare_tab = st.tabs(["Overview", "Charts", "Rankings", "Compare"])
 no_match_message = "No students match these filters. Try widening a filter."
+
+
+#stats
 
 with overview_tab:
     st.subheader("Data preview")
@@ -113,12 +122,18 @@ with overview_tab:
             result_columns[2].metric("Failed", results["failed"])
             st.caption("Passing means a final grade (G3) of 10 or higher. Grades 0-9 fail.")
 
+
+
+#for charts
+
+
 with charts_tab:
     st.subheader("Charts")
     if active_data is None:
         st.info("Choose a built-in file or upload a UCI-format CSV to see charts.")
     elif active_data.empty:
         st.info(no_match_message)
+    
     else:
         chart_choice = st.selectbox("Chart", ["Average grades by period", "Final grade distribution"])
         try:
@@ -129,6 +144,16 @@ with charts_tab:
         else:
             st.pyplot(figure)
             plt.close(figure)
+
+
+
+
+
+
+
+
+# ranking tab??
+
 
 with rankings_tab:
     st.subheader("Rankings")
@@ -147,6 +172,12 @@ with rankings_tab:
             st.dataframe(rankings.head(10) if view == "Top 10" else rankings,
                          hide_index=True, width="stretch")
 
+
+
+
+# comparing
+
+
 with compare_tab:
     st.subheader("Compare groups")
     if active_data is None:
@@ -162,3 +193,6 @@ with compare_tab:
         figure = make_comparison_chart(summary, metric)
         st.pyplot(figure)
         plt.close(figure)
+
+
+
